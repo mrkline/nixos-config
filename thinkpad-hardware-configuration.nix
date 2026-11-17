@@ -70,6 +70,7 @@
   powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
 
   services = {
+    fwupd.enable = true;
     tlp = {
       enable = true;
       settings = {
