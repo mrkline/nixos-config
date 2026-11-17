@@ -86,7 +86,9 @@
         USB_AUTOSUSPEND = "0";
       };
     };
+    upower.enable = true;
   };
+  systemd.services.upower.wantedBy = [ "multi-user.target" ];
 
   swapDevices = [ ];
 
