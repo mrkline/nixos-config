@@ -46,6 +46,9 @@
     };
     kernelModules = [ "kvm-intel" ];
     extraModulePackages = [ ];
+    # Energy Aware Scheduling puts light tasks on the LP E-cores, so the other cores can idle.
+    # intel_pstate supports EAS on hybrid CPUs without SMT only in passive mode with schedutil.
+    kernelParams = [ "intel_pstate=passive" ];
   };
 
   fileSystems = {
@@ -70,11 +73,10 @@
     tlp = {
       enable = true;
       settings = {
-        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-        # With intel_pstate, "performance" keeps active cores at the max P-state
-        # and forces EPP to "performance", so light loads also make heat.
-        # "powersave" still boosts to full turbo under load.
-        CPU_SCALING_GOVERNOR_ON_AC = "powersave";
+        # EAS needs schedutil. Do not use "powersave" in passive mode.
+        # In passive mode, "powersave" keeps all cores at the minimum frequency.
+        CPU_SCALING_GOVERNOR_ON_BAT = "schedutil";
+        CPU_SCALING_GOVERNOR_ON_AC = "schedutil";
         CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
         # The firmware sets lower power limits in "balanced".
         # This can give fewer firmware power cuts under sustained load.
