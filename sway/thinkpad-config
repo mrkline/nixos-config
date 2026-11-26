@@ -157,5 +157,13 @@ input type:touchpad {
     dwt enabled
 }
 
-# HiDPI cursor
-seat * xcursor_theme Adwaita 30
+# Sway multiplies this size by the output scale, then uses the nearest Adwaita image size.
+# Adwaita has images at 24, 30, 36, 48, 72, and 96 px.
+# Size 24 gives an exact match at scale 1.5 (36 px) and at scale 2 (48 px).
+seat * xcursor_theme Adwaita 24
+
+# Sway selects only scale 1 or 2 automatically, and it selects 2 for this 2880x1800 panel.
+# Scale 1.5 gives 1920x1200 logical pixels, the same as the old 3840x2400 panel at scale 2.
+# The full identifier keeps this rule off the old ThinkPad, which also uses this file.
+# The model name ends with a space, so two spaces come before the serial.
+output "Samsung Display Corp. ATNA40HQ10-0  0x0000003F" scale 1.5

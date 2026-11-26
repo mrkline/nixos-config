@@ -64,7 +64,8 @@
     };
   in {
     nixosConfigurations = {
-      old-thinkpad     = mkSystem ./old-thinkpad-hardware-configuration.nix;
+      thinkpad     = mkSystem ./thinkpad-hardware-configuration.nix;
+      old-thinkpad = mkSystem ./old-thinkpad-hardware-configuration.nix;
       work-desktop = mkSystem ./work-desktop-hardware-configuration.nix;
       xps15        = mkSystem ./xps15-hardware-configuration.nix;
       utm          = mkSystem ./utm-hardware-configuration.nix;
