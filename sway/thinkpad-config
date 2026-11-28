@@ -90,8 +90,10 @@ bindsym mod4+9 exec pwvucontrol
 bindsym mod4+l exec lock.sh
 
 # Brightness
-bindsym XF86MonBrightnessUp exec brightnessctl set +5%
-bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+# Perceived lightness is roughly the cube root of luminance.
+# Exponent 3 thus gives steps that look even: small steps when dim, large steps when bright.
+bindsym XF86MonBrightnessUp exec brightnessctl -e3 set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl -e3 set 5%-
 
 # Volume stuff
 bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
