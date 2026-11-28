@@ -52,3 +52,7 @@ font-feature = -dlig
 font-feature = -liga
 
 mouse-scroll-multiplier = 5
+
+# Leave window management to window managers - don't fullscreen on Ctrl+Enter.
+# I want that keybind back.
+keybind = ctrl+enter=unbind
