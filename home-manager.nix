@@ -13,8 +13,10 @@ let
     # this for cargo consumers; buildGrammar compiles the C by hand and never
     # reads bindings/rust/build.rs.
     noStrictAliasing = g: g.overrideAttrs (o: {
-        CFLAGS = o.CFLAGS ++ [ "-fno-strict-aliasing" ];
-        CXXFLAGS = o.CXXFLAGS ++ [ "-fno-strict-aliasing" ];
+        env = o.env // {
+            CFLAGS = o.env.CFLAGS + " -fno-strict-aliasing";
+            CXXFLAGS = o.env.CXXFLAGS + " -fno-strict-aliasing";
+        };
     });
 in {
     programs = {

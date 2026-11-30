@@ -58,7 +58,6 @@ in rec
         # which gives us headroom to avoid freezing.
         "vm.admin_reserve_kbytes" = 524288;
       };
-      supportedFilesystems = [ "ntfs" ];
       tmp.useTmpfs = true; # tmpfs on /tmp please
       tmp.tmpfsSize = "100%";
   };
