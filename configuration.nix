@@ -172,6 +172,7 @@ in rec
      mutt
      nmap
      optipng
+     pandoc
      par
      pass
      patchelf
