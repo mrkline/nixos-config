@@ -33,7 +33,9 @@
      zathura
      zoom-us
      unstable.firefox
-     unstable.discord
+     # Discord 1.0.171 in unstable cannot find discord_desktop_core.
+     # Go back to unstable.discord when nixos-unstable includes nixpkgs PR #596428.
+     discord
      unstable.signal-desktop
 
      # desktop environment
