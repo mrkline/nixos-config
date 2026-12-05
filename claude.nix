@@ -6,12 +6,6 @@
 let cs = {
   "\$schema" = "https://json.schemastore.org/claude-code-settings.json";
   permissions = {
-    allow = [
-      "Bash(git diff *)"
-      "Bash(git log *)"
-      "Bash(git ls-tree *)"
-      "Bash(git show *)"
-    ];
     deny = [
       "Bash(git commit *)"
       "Bash(git pull *)"
@@ -70,13 +64,17 @@ in
         In conversation, notes, and code comments, use Simplified Technical English as defined by
         [ASD-STE100](https://www.asd-ste100.org/).
         - One topic per sentence; split sentences needing colons, semicolons, or dashes.
-        - Limit sentences to 20 words and paragraphs to 6 sentences.
         - Use active voice, naming the actor.
         - Use simple present tense, unless time is part of the meaning.
         - Use one name for each thing, and use that name every time.
         - Use literal words only; avoid metaphors, idioms, or figures of speech.
         - Use common words, preferring the shortest accurate English word.
         - Keep small words like 'the', 'a', 'that', and 'is' in full, writing short sentences, not compressed ones.
+
+        When writing notes, do not examine the structure of other notes in the repo or directory.
+        It does not matter. Each should be succinct but complete - write down everything discussed,
+        including any scripts or scratchpad work.
+        (Assume the scratchpad location in /tmp/ or elsewhere will be lost on reboot.)
 
         Only insert code comments if they provide additional context or justification.
         Do not insert comments that only explain what code does when it can be clearly inferred by the code itself.
@@ -87,6 +85,9 @@ in
         get it through `nix-shell`.
 
         Some repositories use jujutsu - use that instead of git when in such a repo.
+
+        I will routinely squash changes and reword comments I find too verbose while you run.
+        There is no need to "investigate" such changes; just take note of them as-needed.
 
         Never commit anything or take other actions to modify git or jj history on my behalf.
         Leave changes for me to review.
