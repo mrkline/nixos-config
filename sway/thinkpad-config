@@ -157,6 +157,7 @@ bindsym Ctrl+Print exec grim -g "$(slurp)" - | wl-copy -t image/png
 input type:touchpad {
     tap enabled
     dwt enabled
+    scroll_factor 0.5
 }
 
 # Sway multiplies this size by the output scale, then uses the nearest Adwaita image size.
